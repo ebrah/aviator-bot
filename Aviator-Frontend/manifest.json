@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Aviator Statistical Assistant",
+  "version": "1.0",
+  "description": "HUD overlay and data extractor for Aviator",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}

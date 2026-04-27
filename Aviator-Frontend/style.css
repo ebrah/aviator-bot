@@ -1,0 +1,24 @@
+#aviator-hud {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 280px;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 12px;
+    z-index: 999999;
+    pointer-events: none; /* Allows mouse clicks to pass through to the game */
+    font-family: Arial, sans-serif;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.6);
+    transition: background-color 0.3s ease;
+}
+
+.hud-target {
+    font-size: 16px;
+    margin-top: 10px;
+    font-weight: normal;
+}

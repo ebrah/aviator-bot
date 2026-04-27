@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">✈️</div>
+                <div>
+                    <h1>Aviator AI</h1>
+                    <span class="subtitle">Manual Mode</span>
+                </div>
+            </div>
+            <div class="connection-badge" id="connBadge">
+                <span class="dot"></span> Connecting...
+            </div>
+        </header>
+
+        <!-- Signal Card -->
+        <div class="signal-card" id="signalCard">
+            <div class="signal-icon" id="signalIcon">⏳</div>
+            <div class="signal-action" id="signalAction">WAITING</div>
+            <div class="signal-message" id="signalMessage">Enter multipliers to begin analysis...</div>
+            <div class="confidence-bar" id="confBar" style="display:none">
+                <div class="confidence-fill" id="confFill"></div>
+                <span class="confidence-label" id="confLabel">50%</span>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <div class="input-row">
+                <input type="text" id="valueInput" class="value-input" placeholder="e.g. 2.35" inputmode="decimal" autocomplete="off">
+                <button id="addBtn" class="btn btn-add">ADD</button>
+            </div>
+            <div class="quick-actions">
+                <button class="btn btn-small btn-undo" id="undoBtn">↩ Undo</button>
+                <button class="btn btn-small btn-clear" id="clearBtn">🗑 Clear All</button>
+            </div>
+        </div>
+
+        <!-- History Bubbles -->
+        <div class="history-section">
+            <div class="section-title">Recent History <span id="histCount" class="badge">0</span></div>
+            <div class="history-bubbles" id="historyBubbles">
+                <div class="empty-state">No entries yet. Start adding multipliers!</div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-section">
+            <div class="section-title">Session Statistics</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Rounds</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statAvg">0.00x</div>
+                    <div class="stat-label">Average</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statMedian">0.00x</div>
+                    <div class="stat-label">Median</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statStdev">0.00</div>
+                    <div class="stat-label">Volatility</div>
+                </div>
+                <div class="stat-card highlight-red">
+                    <div class="stat-value" id="statBelow2">0</div>
+                    <div class="stat-label">&lt; 2.0x</div>
+                </div>
+                <div class="stat-card highlight-green">
+                    <div class="stat-value" id="statAbove5">0</div>
+                    <div class="stat-label">&gt; 5.0x</div>
+                </div>
+                <div class="stat-card highlight-pink">
+                    <div class="stat-value" id="statAbove10">0</div>
+                    <div class="stat-label">&gt; 10x 🔥</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statRange">-</div>
+                    <div class="stat-label">Min / Max</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
